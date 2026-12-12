@@ -5,3 +5,4 @@
 *.html linguist-vendored
 web/** linguist-vendored
 assets/** linguist-vendored
+*.js linguist-detectable=false
