@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script src="katex/katex.min.js"></script>
+  <style>
+    /* ═══ فونت فارسی ═══ */
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('fonts/Vazirmatn-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 4px;
+      background: transparent;
+      overflow: hidden;
+      font-family: sans-serif;
+      width: 100%;
+    }
+    #content {
+      display: block;
+      line-height: 1.6;
+      word-wrap: break-word;
+      white-space: normal;
+    }
+    .katex { font-size: 1em !important; }
+    .katex-error {
+      color: #9CA3AF !important;
+      font-family: monospace !important;
+      font-size: 0.92em !important;
+    }
+
+    /* ═══ Persian support در \text{} ═══ */
+    .katex .mord.text,
+    .katex .text {
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif !important;
+      direction: rtl;
+      unicode-bidi: embed;
+    }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+  <script>
+    function render(latex) {
+      try {
+        katex.render(latex, document.getElementById('content'), {
+          throwOnError: false,
+          errorColor: '#9CA3AF',
+          displayMode: false,
+          strict: false,
+          trust: false,
+          maxExpand: 5000
+          // ⚡ macros حذف شد — قبلاً "\text": "\mathrm" بود که خراب می‌کرد
+        });
+      } catch (e) {
+        var el = document.getElementById('content');
+        el.innerText = latex;
+        el.style.color = '#9CA3AF';
+        el.style.fontFamily = 'monospace';
+        el.style.fontSize = '0.92em';
+      }
+      setTimeout(sendHeight, 50);
+    }
+
+    function sendHeight() {
+      var h = document.getElementById('content').scrollHeight + 12;
+      if (window.HeightChannel) {
+        window.HeightChannel.postMessage(h.toString());
+      }
+    }
+
+    window.addEventListener('load', sendHeight);
+  </script>
+</body>
+</html>

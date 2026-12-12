@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script src="katex/katex.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 4px;
+      background: transparent;
+      overflow: hidden;
+      font-family: sans-serif;
+      direction: rtl;
+    }
+    #content {
+      display: block;
+      line-height: 1.9;
+      word-wrap: break-word;
+      white-space: normal;
+    }
+    .katex {
+      font-size: 1em !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+  <script>
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderSegments(segments) {
+      var html = '';
+      for (var i = 0; i < segments.length; i++) {
+        var seg = segments[i];
+        if (seg.type === 'math') {
+          try {
+            html += katex.renderToString(seg.content, {
+              throwOnError: false,
+              displayMode: false,
+              strict: false
+            });
+          } catch(e) {
+            html += '<span style="font-style:italic">' + escapeHtml(seg.content) + '</span>';
+          }
+        } else {
+          html += escapeHtml(seg.content);
+        }
+      }
+      document.getElementById('content').innerHTML = html;
+      setTimeout(sendHeight, 30);
+    }
+
+    function sendHeight() {
+      var h = document.getElementById('content').scrollHeight + 16;
+      if (window.HeightChannel) {
+        window.HeightChannel.postMessage(h.toString());
+      }
+    }
+  </script>
+</body>
+</html>

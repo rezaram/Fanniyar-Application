@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1062017839358",
+    "project_id": "fanni-yar-1404",
+    "storage_bucket": "fanni-yar-1404.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1062017839358:android:c8823cd32bd8186c2c35af",
+        "android_client_info": {
+          "package_name": "ir.fanniyar.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "key"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
