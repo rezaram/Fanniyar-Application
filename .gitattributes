@@ -1,8 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
-*.js linguist-vendored
-*.css linguist-vendored
-*.html linguist-vendored
-web/** linguist-vendored
-assets/** linguist-vendored
+
+assets/katex/** linguist-vendored
+assets/katex/** linguist-generated
 *.js linguist-detectable=false
